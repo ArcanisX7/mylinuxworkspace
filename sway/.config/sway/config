@@ -143,7 +143,8 @@ include /etc/sway/config-vars.d/*
     # You can "split" the current object of your focus with
     # $mod+b or $mod+v, for horizontal and vertical splits
     # respectively.
-    bindsym $mod+b splith
+    # $mod+b is used for Firefox (config.d/bindings.conf), splith is
+    # available via $mod+e (toggle split) or $mod+v (splitv).
     bindsym $mod+v splitv
 
     # Switch the current container between different layout styles
