@@ -1,0 +1,8 @@
+# English interface with Czech formats for dates, numbers, currency,
+# paper size and sorting.
+LANG=en_US.UTF-8
+LC_TIME=cs_CZ.UTF-8
+LC_NUMERIC=cs_CZ.UTF-8
+LC_MONETARY=cs_CZ.UTF-8
+LC_PAPER=cs_CZ.UTF-8
+LC_COLLATE=cs_CZ.UTF-8

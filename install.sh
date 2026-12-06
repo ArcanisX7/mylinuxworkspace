@@ -6,7 +6,14 @@ set -euo pipefail
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # Stow packages (directories in the repo root) linked into $HOME.
-STOW_PACKAGES=(sway)
+STOW_PACKAGES=(sway kitty zsh wofi)
+
+# JetBrainsMono Nerd Font, not packaged in Debian stable.
+NERD_FONT_VERSION="v3.5.1"
+NERD_FONT_SHA256="04d5e8f903693f9dd13e16f867e994834e681eb3c72c0d337a770dcda09010cf"
+
+# Locales generated in addition to en_US.UTF-8 (used by /etc/default/locale).
+EXTRA_LOCALES=(cs_CZ.UTF-8)
 
 log() { printf '\033[1;35m==>\033[0m %s\n' "$*"; }
 
@@ -38,6 +45,51 @@ link_dotfiles() {
     for pkg in "${STOW_PACKAGES[@]}"; do
         stow --no-folding --restow --dir "$REPO_DIR" --target "$HOME" "$pkg"
     done
+}
+
+install_fonts() {
+    local font_dir="$HOME/.local/share/fonts/JetBrainsMonoNerdFont"
+    local stamp="$font_dir/.version"
+    if [[ -f "$stamp" && "$(cat "$stamp")" == "$NERD_FONT_VERSION" ]]; then
+        return
+    fi
+    log "Installing JetBrainsMono Nerd Font $NERD_FONT_VERSION"
+    local tmp
+    tmp="$(mktemp -d)"
+    curl -fsSL -o "$tmp/font.tar.xz" \
+        "https://github.com/ryanoasis/nerd-fonts/releases/download/$NERD_FONT_VERSION/JetBrainsMono.tar.xz"
+    echo "$NERD_FONT_SHA256  $tmp/font.tar.xz" | sha256sum --check --quiet
+    rm -rf "$font_dir"
+    mkdir -p "$font_dir"
+    tar -xJf "$tmp/font.tar.xz" -C "$font_dir" --wildcards 'JetBrainsMonoNerdFont-*.ttf'
+    echo "$NERD_FONT_VERSION" > "$stamp"
+    rm -rf "$tmp"
+    fc-cache -f "$font_dir" >/dev/null
+}
+
+configure_locales() {
+    local loc missing=()
+    for loc in en_US.UTF-8 "${EXTRA_LOCALES[@]}"; do
+        if ! grep -q "^${loc} " /etc/locale.gen; then
+            missing+=("$loc")
+        fi
+    done
+    (( ${#missing[@]} )) || return 0
+    log "Generating locales: ${missing[*]}"
+    for loc in "${missing[@]}"; do
+        sudo sed -i "s/^# *\(${loc} \)/\1/" /etc/locale.gen
+    done
+    sudo locale-gen
+}
+
+set_login_shell() {
+    local zsh_path current
+    zsh_path="$(command -v zsh)"
+    current="$(getent passwd "$USER" | cut -d: -f7)"
+    if [[ "$current" != "$zsh_path" ]]; then
+        log "Setting login shell to zsh"
+        sudo chsh -s "$zsh_path" "$USER"
+    fi
 }
 
 install_system_files() {
@@ -83,8 +135,11 @@ install_system_files() {
 main() {
     check_system
     install_packages
+    install_fonts
+    configure_locales
     link_dotfiles
     install_system_files
+    set_login_shell
     log "Done"
 }
 

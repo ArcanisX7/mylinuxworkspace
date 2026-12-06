@@ -1,6 +1,26 @@
 # Packages installed by install.sh (Debian 13 stable, main only).
 # One package per line, comments start with #.
 
+# Base tools
+build-essential
+ca-certificates
+curl
+wget
+gnupg
+less
+man-db
+tree
+unzip
+xz-utils
+htop
+tmux
+fastfetch
+python3
+
+# Editors
+vim
+neovim
+
 # Version control and dotfiles
 git
 stow
@@ -11,18 +31,21 @@ swaybg
 swayidle
 swaylock
 xdg-desktop-portal-wlr
+python3-i3ipc
 
 # Bar, launcher, notifications
 waybar
 wofi
 mako-notifier
 fonts-font-awesome
+upower
 
-# Network
-network-manager
-
-# Terminal
+# Terminal and shell
 kitty
+zsh
+zsh-autosuggestions
+zsh-syntax-highlighting
+starship
 
 # Screenshots, clipboard, brightness
 grim
@@ -33,6 +56,13 @@ brightnessctl
 # Audio
 pipewire-audio
 wireplumber
+pavucontrol
+
+# Network
+network-manager
+
+# Locales
+locales
 
 # Applications
 firefox-esr
