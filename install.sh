@@ -93,7 +93,7 @@ set_login_shell() {
 }
 
 install_system_files() {
-    log "Installing system files into /etc"
+    log "Installing system files"
     local src dest grub_changed=0 systemd_changed=0 network_changed=0
     while IFS= read -r -d '' src; do
         dest="${src#"$REPO_DIR/system"}"
