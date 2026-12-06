@@ -1,6 +1,6 @@
 width=600
 height=400
-location=center
+location=top
 show=drun
 prompt=Search...
 filter_rate=100
