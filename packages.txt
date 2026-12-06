@@ -18,6 +18,9 @@ wofi
 mako-notifier
 fonts-font-awesome
 
+# Network
+network-manager
+
 # Terminal
 kitty
 

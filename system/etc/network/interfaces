@@ -1,0 +1,7 @@
+# Network interfaces are managed by NetworkManager (nmtui, nmcli).
+# Only the loopback interface is configured here.
+
+source /etc/network/interfaces.d/*
+
+auto lo
+iface lo inet loopback

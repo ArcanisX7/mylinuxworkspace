@@ -42,10 +42,16 @@ link_dotfiles() {
 
 install_system_files() {
     log "Installing system files into /etc"
-    local src dest grub_changed=0 systemd_changed=0
+    local src dest grub_changed=0 systemd_changed=0 network_changed=0
     while IFS= read -r -d '' src; do
         dest="${src#"$REPO_DIR/system"}"
         if ! cmp -s "$src" "$dest"; then
+            if [[ "$dest" == /etc/network/interfaces ]]; then
+                # Bring down interfaces configured by ifupdown before their
+                # configuration is removed, so NetworkManager can take over.
+                sudo ifdown --all --exclude=lo || true
+                network_changed=1
+            fi
             sudo install -D -m 0644 "$src" "$dest"
             echo "    updated $dest"
             if [[ "$dest" == /etc/default/grub* ]]; then
@@ -65,6 +71,12 @@ install_system_files() {
     if (( systemd_changed )); then
         log "Reloading systemd manager configuration"
         sudo systemctl daemon-reexec
+    fi
+
+    if (( network_changed )); then
+        log "Handing network over to NetworkManager"
+        sudo systemctl restart NetworkManager
+        echo "    Connect to Wi-Fi with: nmtui"
     fi
 }
 
