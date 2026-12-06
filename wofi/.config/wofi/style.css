@@ -1,0 +1,54 @@
+/* Rosé Pine */
+window {
+    background-color: rgba(25, 23, 36, 0.9);
+    border-radius: 16px;
+    border: 2px solid #c4a7e7;
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 14px;
+}
+
+#input {
+    background-color: #26233a;
+    color: #e0def4;
+    border-radius: 8px;
+    margin: 12px;
+    padding: 10px;
+    border: 1px solid #403d52;
+}
+
+#input:focus {
+    border-color: #c4a7e7;
+}
+
+#inner-box {
+    background-color: transparent;
+    margin: 0px 12px 12px 12px;
+}
+
+#outer-box,
+#scroll {
+    background-color: transparent;
+}
+
+#text {
+    color: #e0def4;
+    margin: 4px;
+}
+
+#entry {
+    background-color: transparent;
+    border-radius: 8px;
+    padding: 8px;
+}
+
+#entry:selected {
+    background-color: #26233a;
+}
+
+#entry:selected #text {
+    color: #c4a7e7;
+}
+
+#img {
+    margin-right: 8px;
+}
